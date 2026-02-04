@@ -1,0 +1,19 @@
+{{ define "content" }}
+<h1>Blog</h1>
+{{ range .Posts }}
+<article>
+<h2><a href="/posts/{{ .Slug }}/">{{ .Title }}</a></h2>
+<time>{{ .Date.Format "Jan 2, 2006" }}</time>
+</article>
+{{ end }}
+
+<nav>
+{{ if .Pagination.HasPrev }}
+<a href="{{ .Pagination.PrevURL }}">Prev</a>
+{{ end }}
+
+{{ if .Pagination.HasNext }}
+<a href="{{ .Pagination.NextURL }}">Next</a>
+{{ end }}
+</nav>
+{{ end }}
